@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://www.vertex-prefab.com/ar/">
 <link rel="alternate" hreflang="en" href="https://www.vertex-prefab.com/">
 <link rel="alternate" hreflang="ar" href="https://www.vertex-prefab.com/ar/">
+<link rel="alternate" hreflang="tr" href="https://www.vertex-prefab.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://www.vertex-prefab.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VERTEX PREFAB | قريباً.">
 <meta property="og:description" content="بيت أحلامك يستعد للظهور.">
@@ -29,6 +31,7 @@
 <div>
 <a href="../" hreflang="en" aria-label="English">EN</a>
 <a href="./" hreflang="ar" aria-label="العربية" aria-current="page">AR</a>
+<a href="../tr/" hreflang="tr" aria-label="Türkçe">TR</a>
 </div>
 </details>
 </header>
@@ -56,5 +59,12 @@
 <a href="https://x.com/vertexprefab">X</a>
 </nav>
 </footer>
+<script>
+/* Remember the language the visitor picks */
+document.querySelector(".lang div").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("lang", a.hreflang); } catch (x) {}
+});
+</script>
 </body>
 </html>
