@@ -3,12 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* First visit: open the language of the phone or computer. A choice made in the language box wins. */
+(function () {
+  if (document.referrer.indexOf(location.origin + "/") === 0) return;
+  var pick, list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  try { pick = localStorage.getItem("lang"); } catch (x) {}
+  for (var i = 0; !pick && i < list.length; i++) {
+    var l = list[i].slice(0, 2).toLowerCase();
+    if (l === "en" || l === "ar" || l === "tr") pick = l;
+  }
+  if (pick === "ar" || pick === "tr") location.replace(pick + "/" + location.search + location.hash);
+})();
+</script>
 <title>VERTEX PREFAB | Coming soon</title>
 <meta name="description" content="VERTEX PREFAB: prefab buildings from first idea to installation. Our website is coming soon.">
 <meta name="theme-color" content="#062C4F">
 <link rel="canonical" href="https://www.vertex-prefab.com/">
 <link rel="alternate" hreflang="en" href="https://www.vertex-prefab.com/">
 <link rel="alternate" hreflang="ar" href="https://www.vertex-prefab.com/ar/">
+<link rel="alternate" hreflang="tr" href="https://www.vertex-prefab.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://www.vertex-prefab.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VERTEX PREFAB | We’re coming soon.">
 <meta property="og:description" content="Your dream home is getting ready to be revealed.">
@@ -29,6 +44,7 @@
 <div>
 <a href="./" hreflang="en" aria-label="English" aria-current="page">EN</a>
 <a href="ar/" hreflang="ar" aria-label="العربية">AR</a>
+<a href="tr/" hreflang="tr" aria-label="Türkçe">TR</a>
 </div>
 </details>
 </header>
@@ -56,5 +72,12 @@
 <a href="https://x.com/vertexprefab">X</a>
 </nav>
 </footer>
+<script>
+/* Remember the language the visitor picks */
+document.querySelector(".lang div").addEventListener("click", function (e) {
+  var a = e.target.closest("a");
+  if (a) try { localStorage.setItem("lang", a.hreflang); } catch (x) {}
+});
+</script>
 </body>
 </html>
